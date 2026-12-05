@@ -1,0 +1,39 @@
+
+### PROBAR SERVIDOR
+GET http://localhost:3000/
+
+### PROBAR API
+GET http://localhost:3000/api/prueba
+
+### LISTAR CANCHAS
+GET http://localhost:3000/api/canchas
+
+### BUSCAR CANCHA POR ID
+GET http://localhost:3000/api/canchas/1
+
+### REGISTRAR CANCHA
+POST http://localhost:3000/api/canchas
+Content-Type: application/json
+
+{
+  "nombre": "Cancha Los Pinos",
+  "ubicacion": "La Paz",
+  "precio": 100,
+  "estado": "disponible"
+}
+
+### EDITAR CANCHA
+PUT http://localhost:3000/api/canchas/1
+Content-Type: application/json
+
+{
+  "nombre": "Cancha Los Pinos Actualizada",
+  "ubicacion": "La Paz",
+  "precio": 120,
+  "estado": "disponible"
+}
+
+
+### ELIMINAR CANCHA
+DELETE http://localhost:3000/api/canchas/2  
+
