@@ -9,11 +9,18 @@
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
+<<<<<<< HEAD
     "@supabase/supabase-js": "^2.120.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+=======
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+>>>>>>> origin/main
     "jsonwebtoken": "^9.0.3"
   }
 }

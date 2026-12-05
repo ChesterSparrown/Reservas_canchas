@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 
 # Variables de entorno
+=======
+﻿# Variables de entorno
+>>>>>>> origin/main
 .env
 .env.*
 !.env.example
@@ -9,9 +13,12 @@ node_modules/
 
 # Archivos temporales
 *.log
+<<<<<<< HEAD
    
 
    .env
 .env.*
 !.env.example
 node_modules/    
+=======
+>>>>>>> origin/main
