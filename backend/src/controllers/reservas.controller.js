@@ -204,3 +204,42 @@ export const eliminarReserva = async (req, res) => {
         });
     }
 };
+
+export const cambiarEstadoReserva = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { estado } = req.body;
+
+    if (!['Activa', 'Cancelada'].includes(estado)) {
+      return res.status(400).json({
+        mensaje: 'Estado no válido'
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE reservas_canchas
+       SET estado = $1
+       WHERE id = $2
+       RETURNING *`,
+      [estado, id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        mensaje: 'Reserva no encontrada'
+      });
+    }
+
+    res.json({
+      mensaje: 'Estado actualizado correctamente',
+      estado: result.rows[0].estado,
+      reserva: result.rows[0]
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      mensaje: 'Error al actualizar el estado',
+      error: error.message
+    });
+  }
+};
