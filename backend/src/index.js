@@ -1,6 +1,6 @@
 
 /* Configuración del servidor HTTP y conexión con el frontend */
-
+import reservasRoutes from './routes/reservas.routes.js';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -26,6 +26,7 @@ app.get('/', (req, res) => {
 
 // Rutas de las canchas
 app.use('/api/canchas', canchasRoutes);
+app.use('/api/reservas', reservasRoutes);
 
 // Iniciar servidor
 app.listen(PORT, () => {
